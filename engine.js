@@ -56,6 +56,7 @@ const STAGES = {
 };
 
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+const pickAny = pick;
 function rnd(n) { return Math.floor(Math.random() * (n + 1)); }
 function hits(msg, list) { return list.filter(w => msg.includes(w)).length; }
 
@@ -64,6 +65,8 @@ function localReply(ctx) {
   const st = STAGES[ctx.stage];
   const msg = ctx.message.trim();
   const L = st.lines;
+  const lastBoss = (ctx.history.filter(h => h.role === 'boss').pop() || {}).text;
+  const pick = a => { const b = a.filter(t => t !== lastBoss); return pickAny(b.length ? b : a); };   // 같은 대사 연달아 금지
   const userPrev = ctx.history.filter(h => h.role === 'user').map(h => h.text.trim());
   if (userPrev.slice(0, -1).includes(msg)) return { text: pick(L.repeat), delta: -8 };
 
