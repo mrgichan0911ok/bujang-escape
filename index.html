@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>금요일 5시 55분, 부장님 탈출기</title>
+<meta name="description" content="금요일 5시 55분, 퇴근하려는데 박 부장님이 붙잡았다. 10턴 안에 설득해서 칼퇴하라!">
+<meta property="og:title" content="금요일 5시 55분, 부장님 탈출기">
+<meta property="og:description" content="10턴 안에 부장님을 설득해 칼퇴하라! 실패하면 주말 출근 확정 😭">
+<meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 홈 -->
+<section id="home">
+  <div class="hero">
+    <div class="clockBig">🕔 17:55 FRI</div>
+    <h1>금요일 5시 55분,<br><span>부장님 탈출기</span></h1>
+    <p class="lead">가방 싸려는 순간…<br>"어디 가나? 잠깐 이리 와보게."</p>
+  </div>
+  <div class="panel">
+    <div class="rule">💬 10턴 안에 <b>결재 게이지 85%</b> 를 채우면 칼퇴!<br>🕵️ 부장님마다 숨겨진 약점이 매 판 바뀝니다.</div>
+    <div class="stages">
+      <button class="stageBtn on" data-stage="1">1단계 · 부장님 탈출<small>박 부장 (49)</small></button>
+      <button class="stageBtn" id="stage2Btn" data-stage="2" disabled>2단계 · 대표님께 금요일 반차 따내기<small>🔒 1단계 칼퇴 성공 시 해금</small></button>
+    </div>
+    <div class="left">오늘 남은 무료 판 <b id="leftCount">3</b></div>
+    <button id="startBtn" class="big">설득 시작하기</button>
+    <div id="outBox" hidden>
+      <p id="outMsg">오늘 무료 판을 다 썼어요.</p>
+      <button id="homeShareBtn" class="big share">결과 공유하고 무료 +2판 받기</button>
+    </div>
+    <p class="small" id="shareInfo"></p>
+  </div>
+  <div class="adBanner">AD · 모바일 띠배너 자리 (320×50)</div>
+</section>
+
+<!-- 게임 -->
+<section id="game" hidden>
+  <header class="top">
+    <div class="topRow">
+      <button id="backBtn" class="icon" aria-label="나가기">‹</button>
+      <div class="ava big" id="bossAvatar">👨‍💼</div>
+      <div class="who"><b id="bossName">박 부장 (49)</b><span id="moodTxt">😒 심드렁</span></div>
+      <div class="turns"><span>남은 대화</span><b id="turnNum">10</b>턴</div>
+    </div>
+    <div class="gaugeRow">
+      <span class="lbl">결재</span>
+      <div class="gauge"><div id="gaugeFill"></div><i id="goalMark"></i><span id="gaugeFloat" class="float"></span></div>
+      <b id="gaugeNum">25%</b>
+    </div>
+    <div class="subRow"><span id="goalTxt">목표 85%</span><span>🕔 <b id="clockTxt">5:55</b></span><button id="hintBtn">💡 힌트 보기</button></div>
+  </header>
+  <div class="chatHead" id="chatTitle">금요일 5시 55분, 부장님 탈출기</div>
+  <main id="chat"></main>
+  <footer class="bottom">
+    <div class="inputRow">
+      <input id="msg" type="text" maxlength="120" placeholder="부장님을 설득할 한마디…" autocomplete="off" enterkeyhint="send">
+      <button id="sendBtn">전송</button>
+    </div>
+    <div class="adBanner">AD · 모바일 띠배너 자리 (320×50)</div>
+  </footer>
+</section>
+
+<!-- 전면 광고 예시 -->
+<div id="adModal" class="modal" hidden>
+  <div class="adFull">
+    <div class="adTag">AD · 전면 광고 예시</div>
+    <div class="adBody">📢<br>여기에 모바일 전면 광고가<br>들어갈 자리예요<br><small>(데모 · 1회 체험)</small></div>
+    <button id="adClose" disabled>5초 후 닫기</button>
+  </div>
+</div>
+
+<!-- 결과 -->
+<div id="resModal" class="modal" hidden>
+  <div class="resBox">
+    <img id="cardImg" alt="결과 사원증">
+    <p id="resNote" class="note"></p>
+    <div class="btns">
+      <button id="saveBtn">🖼 이미지 저장</button>
+      <button id="shareBtn" class="share">📤 결과 공유</button>
+    </div>
+    <button id="resBonusBtn" class="big share" hidden>결과 공유하고 무료 +2판 받기</button>
+    <div class="btns">
+      <button id="againBtn">다시 하기</button>
+      <button id="homeBtn">처음으로</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
