@@ -59,8 +59,9 @@ function startGame() {
 }
 
 function clock() {
-  if (G.stage === 2) { const m = 30 + (G.st.turns - G.turn) * 3; return '9:' + String(m).padStart(2, '0'); }
-  const m = G.minute; return m >= 60 ? '6:' + String(m - 60).padStart(2, '0') : '5:' + m;
+  const t = G.stage === 2 ? 9 * 60 + 30 + (G.st.turns - G.turn) * 3 : 17 * 60 + G.minute;   // 분 단위
+  const h = Math.floor(t / 60), m = t % 60;
+  return (h > 12 ? h - 12 : h) + ':' + String(m).padStart(2, '0');
 }
 function updateTop(delta) {
   $('#gaugeFill').style.width = Math.max(0, Math.min(100, G.gauge)) + '%';
